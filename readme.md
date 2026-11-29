@@ -525,6 +525,51 @@ The RAG system can answer questions such as:
 5. How does a machine learning agent learn?
 6. What is Docker and how does containerization work?
 
+7. **How does the RAG pipeline extract answers from context?**
+### Example Output
+
+**Question:** What is HP printer sales in 2011 Q4?
+
+**Answer:** HP printer sales in 2011 Q4 were up by 30%.
+
+**Question:** What is HP printer sales in 2023 Q1?
+
+**Answer:** I do not know based on the provided context.
+
+--- 
+
+## 🔧 RAG Pipeline Fix Notes
+This project was fixed to resolve an issue where the LLM (llama3.2:1b, 1B parameters) was answering I do not know even when the answer was explicitly available in the retrieved context.
+
+### Root Cause
+The 1B parameter model was being overwhelmed when 3 document chunks were retrieved (k=3) and struggled to extract information from the verbose prompt template with 5 instruction steps.
+
+### Fixes Applied
+1. **Reduced retriever from k=3 to k=1**: Only the most relevant document is retrieved, preventing model confusion from irrelevant content. The sales dataset had 3 documents, but only 1 was relevant to each question.
+2. **Simplified prompt template**: Replaced the 5-instruction-block format with a concise 2-sentence format suitable for small parameter models:
+   ```
+   Answer the question based on the context below.
+
+   If the answer is in the context, give a direct and concise answer.
+   If the answer is NOT in the context, say I do not know based on the provided context.
+
+   Context: {context}
+   Question: {question}
+
+   Answer:
+   ```
+3. **Removed explicit num_ctx specification**: Let Ollama manage the context window automatically, preventing CPU memory allocation errors on 4GB RAM systems.
+4. **Added num_thread=2**: Utilizes 2 CPU threads for inference on CPU-only systems.
+5. **Added fallback testing**: The pipeline now tests both cases questions with answers in context and questions without answers.
+
+### Before vs After
+| Question | Before (Broken) | After (Fixed) |
+|---|---|---|
+| What is HP printer sales in 2011 Q4 | I do not know | HP printer sales in 2011 Q4 were up by 30 || What is HP printer sales in 2023 Q1 | I do not know | I do not know based on the provided context |
+### Key Changes File
+- ChainsDemo/MathChainDemo2.py - RAG pipeline with fixes applied
+
+
 ### Example Output
 
 **Question:**
