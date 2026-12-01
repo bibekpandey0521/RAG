@@ -644,3 +644,49 @@ This project is intended for educational and learning purposes.
 ---
 
 ⭐ If you find this project useful, consider giving it a star on GitHub!
+
+---
+
+## CrewAI Website Research Example
+
+The `Tools and Agents/CrewAI_UseCase_WebScrapping.py` example answers a question using website text scraped at runtime. It uses CrewAI with a local Ollama model.
+
+### Workflow
+
+```mermaid
+flowchart LR
+    A[Website] --> B[Scrape page text]
+    B --> C[Save to Data/ai.txt]
+    C --> D[Find relevant passages]
+    D --> E[Ask CrewAI using retrieved passages]
+    E --> F[Print answer]
+```
+
+1. **Scrape:** `ScrapeWebsiteTool` reads the configured source page.
+2. **Save:** The page text is written to `Tools and Agents/Data/ai.txt`.
+3. **Search:** `TXTSearchTool` uses Sentence Transformers embeddings and ChromaDB to find relevant passages.
+4. **Answer:** A CrewAI educator agent uses the retrieved passages and local Ollama model to prepare a response.
+
+### Setup
+
+Install the packages used by the example:
+
+```bash
+python -m pip install crewai crewai-tools sentence-transformers chromadb
+```
+
+Install [Ollama](https://ollama.com/download), start it, and download the configured model:
+
+```bash
+ollama pull llama3.2:1b
+```
+
+### Run
+
+From the project root, run:
+
+```bash
+python "Tools and Agents/CrewAI_UseCase_WebScrapping.py"
+```
+
+To customize the example, edit `WEBSITE_URL` or `QUESTION` near the top of the Python file. Scraped content is saved beside the script in the `Data` folder.
