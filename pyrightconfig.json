@@ -1,0 +1,6 @@
+﻿{
+    "include": ["Tools and Agents"],
+    "pythonVersion": "3.13",
+    "venvPath": "Tools and Agents",
+    "venv": ".venv"
+}
