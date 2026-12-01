@@ -669,11 +669,14 @@ flowchart LR
 
 ### Setup
 
-Install the packages used by the example:
+Use Python 3.10, 3.11, 3.12, or 3.13. Create a Python 3.13 virtual environment in the `Tools and Agents` folder and install its dependencies with `uv`:
 
 ```bash
-python -m pip install crewai crewai-tools sentence-transformers chromadb
+uv venv --python 3.13 "Tools and Agents/.venv"
+uv pip install --python "Tools and Agents/.venv/Scripts/python.exe" -r "Tools and Agents/requirements.txt"
 ```
+
+VS Code is configured to use this environment. If it is already open, select **Python: Select Interpreter** and choose `Tools and Agents/.venv` to refresh Pylance.
 
 Install [Ollama](https://ollama.com/download), start it, and download the configured model:
 
